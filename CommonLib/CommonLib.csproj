@@ -46,7 +46,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Converters\StringToIntConverter.cs" />
-    <Compile Include="Converters\StringToSexType.cs" />
     <Compile Include="Decoders\SplitStringDecoder.cs" />
     <Compile Include="Enumerations\FieldUpdatedType.cs" />
     <Compile Include="Enumerations\SummaryPropertiesType.cs" />
