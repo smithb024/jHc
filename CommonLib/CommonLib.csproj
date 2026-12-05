@@ -49,7 +49,6 @@
     <Compile Include="Converters\StringToSexType.cs" />
     <Compile Include="Decoders\SplitStringDecoder.cs" />
     <Compile Include="Enumerations\FieldUpdatedType.cs" />
-    <Compile Include="Enumerations\SexType.cs" />
     <Compile Include="Enumerations\SummaryPropertiesType.cs" />
     <Compile Include="Helpers\ListOCConverter.cs" />
     <Compile Include="Helpers\StringCollectionOutput.cs" />
