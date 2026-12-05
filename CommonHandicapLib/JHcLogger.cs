@@ -1,6 +1,6 @@
 ﻿namespace CommonHandicapLib
 {
-    using Interfaces;
+    using jHcLib.Interfaces;
     using NynaeveLib.Logger;
 
     /// <summary>

@@ -2,8 +2,8 @@
 {
     using System;
     using System.Xml.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Interfaces.XML;
+    using jHcLib.Interfaces;
     using Types;
 
     /// <summary>

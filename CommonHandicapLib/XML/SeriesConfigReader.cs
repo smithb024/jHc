@@ -3,9 +3,9 @@
     using System;
     using System.IO;
     using System.Xml.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Interfaces.XML;
     using CommonHandicapLib.Types;
+    using jHcLib.Interfaces;
 
     /// <summary>
     /// Reads and writes the series configuration data to a file.
