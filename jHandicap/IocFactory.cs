@@ -1,7 +1,6 @@
 ﻿namespace jHandicap
 {
     using CommonHandicapLib;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Interfaces.XML;
     using CommonHandicapLib.XML;
     using CommunityToolkit.Mvvm.DependencyInjection;
@@ -16,6 +15,7 @@
     using HandicapModel.Interfaces.Admin.IO.TXT;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using jHandicap.ViewModel;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.Primary;
     using jHCVMUI.ViewModels.Primary.DataPanes;
     using jHCVMUI.ViewModels.ViewModels;
