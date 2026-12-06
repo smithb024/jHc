@@ -2,9 +2,9 @@
 {
     using System;
     using System.IO;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using HandicapModel.Interfaces;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     public class EventSummaryWriter

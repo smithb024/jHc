@@ -2,7 +2,6 @@
 {
     using System.Collections.Generic;
     using System.IO;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
@@ -15,6 +14,7 @@
     using HandicapModel.Interfaces.Admin.IO.TXT;
     using HandicapModel.Interfaces.Common;
     using HandicapModel.Interfaces.SeasonModel;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>

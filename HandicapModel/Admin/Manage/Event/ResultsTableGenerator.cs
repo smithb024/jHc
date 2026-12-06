@@ -9,6 +9,7 @@
     using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.Interfaces.SeasonModel.EventModel;
     using HandicapModel.SeasonModel.EventModel;
+    using jHcLib.Enums;
     using System.Collections.Generic;
 
     /// <summary>

@@ -1,10 +1,10 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Types;
-    using CommonHandicapLib.XML.EventsData;
     using CommonLib.Types;
     using HandicapModel.Interfaces.Admin.IO.XML;
+    using jHcLib.Interfaces;
+    using jHcLib.XML.EventsData;
     using NynaeveLib.XML;
     using System;
 

@@ -10,6 +10,7 @@
     using HandicapModel.Interfaces.Common;
     using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.Interfaces.SeasonModel.EventModel;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Interface describing the global model.

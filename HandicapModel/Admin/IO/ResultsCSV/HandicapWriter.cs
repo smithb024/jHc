@@ -4,13 +4,13 @@
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.AthletesModel;
     using HandicapModel.Interfaces;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>

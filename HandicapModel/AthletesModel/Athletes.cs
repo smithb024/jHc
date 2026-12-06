@@ -3,10 +3,9 @@
     using System.Collections.Generic;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
-    using CommonLib.Enumerations;
     using HandicapModel.Common;
     using HandicapModel.Admin.Manage;
-    using System.Reflection;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Manages the athletes in the model.

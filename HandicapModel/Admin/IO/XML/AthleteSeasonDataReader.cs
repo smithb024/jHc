@@ -1,8 +1,6 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Types;
-    using CommonHandicapLib.XML.AthleteDataSeason;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.Common;
@@ -10,6 +8,8 @@
     using HandicapModel.Interfaces.Common;
     using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.SeasonModel;
+    using jHcLib.Interfaces;
+    using jHcLib.XML.AthleteDataSeason;
     using NynaeveLib.XML;
     using System;
     using System.Collections.Generic;

@@ -2,10 +2,11 @@
 {
     using System.Collections.Generic;
     using CommonHandicapLib.Types;
+    using CommonLib.Enumerations;
     using CommonLib.Types;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Common;
-    using CommonLib.Enumerations;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Interface which describes a single season and manages the changes to it.

@@ -1,8 +1,8 @@
 ﻿namespace HandicapModel.Interfaces.SeasonModel.EventModel
 {
     using CommonHandicapLib.Types;
-    using CommonLib.Enumerations;
     using HandicapModel.Interfaces.Common;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Interface which describes a completed result for a single athlete.

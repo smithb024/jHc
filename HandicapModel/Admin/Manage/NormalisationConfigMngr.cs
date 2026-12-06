@@ -2,11 +2,11 @@
 {
     using System;
     using System.IO;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Interfaces.XML;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using HandicapModel.Interfaces.Admin.IO;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>

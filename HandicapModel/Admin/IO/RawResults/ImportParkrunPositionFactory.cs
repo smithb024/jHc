@@ -2,11 +2,10 @@
 {
     using System.Collections.Generic;
     using System.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Helpers.EventRawResults;
     using CommonHandicapLib.Types;
     using HandicapModel.Interfaces.Admin.IO.TXT;
-
+    using jHcLib.Interfaces;
 
     /// <summary>
     /// Factory class used to import the positions from a file created by the OPN200 barcode reader.

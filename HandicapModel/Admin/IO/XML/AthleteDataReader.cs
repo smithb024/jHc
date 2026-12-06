@@ -3,15 +3,15 @@
     using System.Collections.Generic;
     using System.IO;
     using CommonHandicapLib.Helpers;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
-    using CommonHandicapLib.XML.AthleteData;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.AthletesModel;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Admin.IO.XML;
+    using jHcLib.Interfaces;
+    using jHcLib.XML.AthleteData;
     using NynaeveLib.XML;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 

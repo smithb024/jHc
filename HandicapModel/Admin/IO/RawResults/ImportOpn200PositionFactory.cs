@@ -2,11 +2,11 @@
 {
     using System.Collections.Generic;
     using System.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Helpers.EventRawResults;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using HandicapModel.Interfaces.Admin.IO.TXT;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
 

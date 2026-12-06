@@ -2,18 +2,17 @@
 {
     using System.Collections.Generic;
     using System.IO;
-    using System.Runtime.CompilerServices;
     using System.Xml.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
-    using CommonHandicapLib.XML.ResultsTable;
     using CommonLib.Types;
     using HandicapModel.Admin.IO.TXT;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using HandicapModel.Interfaces.SeasonModel.EventModel;
     using HandicapModel.SeasonModel.EventModel;
+    using jHcLib.Interfaces;
+    using jHcLib.XML.ResultsTable;
     using NynaeveLib.XML;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 

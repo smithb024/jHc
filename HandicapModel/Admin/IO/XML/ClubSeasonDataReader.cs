@@ -1,14 +1,14 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
-    using CommonHandicapLib.XML.ClubSeasonData;
     using CommonLib.Types;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using HandicapModel.Interfaces.Common;
     using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.SeasonModel;
+    using jHcLib.Interfaces;
+    using jHcLib.XML.ClubSeasonData;
     using NynaeveLib.XML;
     using System;
     using System.Collections.Generic;
@@ -82,8 +82,8 @@
 
                     foreach (ITeamTrophyEvent teamEvent in club.TeamTrophy.Events)
                     {
-                        CommonHandicapLib.XML.ClubSeasonData.TeamTrophyEvent translatedPoint =
-                            new CommonHandicapLib.XML.ClubSeasonData.TeamTrophyEvent
+                        jHcLib.XML.ClubSeasonData.TeamTrophyEvent translatedPoint =
+                            new jHcLib.XML.ClubSeasonData.TeamTrophyEvent
                             {
                                 TeamSize = teamEvent.TeamSize,
                                 VirtualRunnerScore = teamEvent.VirtualAthletePoints,
@@ -188,7 +188,7 @@
                         translatedClub.MobTrophy.AddNewEvent(readPoints);
                     }
 
-                    foreach (CommonHandicapLib.XML.ClubSeasonData.TeamTrophyEvent teamTrophyEvent in club.TeamPoints.Events)
+                    foreach (jHcLib.XML.ClubSeasonData.TeamTrophyEvent teamTrophyEvent in club.TeamPoints.Events)
                     {
                         DateType date =
                             new DateType(

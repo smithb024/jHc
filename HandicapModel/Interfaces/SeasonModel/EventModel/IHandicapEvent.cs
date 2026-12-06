@@ -1,10 +1,10 @@
 ﻿namespace HandicapModel.Interfaces.SeasonModel.EventModel
 {
-    using CommonLib.Types;
-    using System;
     using System.Collections.Generic;
-    using HandicapModel.Interfaces.Common;
     using CommonLib.Enumerations;
+    using CommonLib.Types;
+    using HandicapModel.Interfaces.Common;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Interface for the Event Model, this describes the full set of results for a single event.
