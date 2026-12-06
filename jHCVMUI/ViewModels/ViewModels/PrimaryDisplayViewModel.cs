@@ -5,12 +5,12 @@
     using System.Windows.Input;
 
     using Common;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using DataEntry;
     using HandicapModel.Admin.Manage;
     using HandicapModel.Interfaces;
     using HandicapModel.Interfaces.Admin.IO.TXT;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.Config;
     using jHCVMUI.ViewModels.Labels;
     using jHCVMUI.ViewModels.Primary.DataPanes;

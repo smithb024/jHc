@@ -6,14 +6,13 @@
     using System.Linq;
     using System.Windows;
     using System.Windows.Input;
-
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.Interfaces;
     using HandicapModel.Interfaces.Admin.IO;
     using HandicapModel.Interfaces.Admin.IO.TXT;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.ViewModels;
     using jHCVMUI.ViewModels.ViewModels.Windows.Results;
     using jHCVMUI.Views.Windows.Results;

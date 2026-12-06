@@ -2,10 +2,10 @@
 {
     using System;
     using System.Windows.Input;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Types;
     using CommonLib.Enumerations;
     using HandicapModel.Admin.Manage;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.Commands.Configuration;
     using jHCVMUI.ViewModels.ViewModels;
 

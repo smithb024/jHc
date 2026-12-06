@@ -6,14 +6,14 @@
     using System.Windows;
     using System.Windows.Input;
 
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using HandicapModel.Admin.Manage;
+    using HandicapModel.Interfaces;
     using HandicapModel.Interfaces.Admin.IO;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.ViewModels;
     using jHCVMUI.Views.Windows;
     using NynaeveLib.Commands;
-    using HandicapModel.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     public delegate void CallDelegate();

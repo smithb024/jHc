@@ -1,10 +1,8 @@
 ﻿namespace jHCVMUI.ViewModels.ViewModels.Types
 {
-    using System;
     using System.Collections.ObjectModel;
-
-    using CommonLib.Enumerations;
     using CommonHandicapLib.Types;
+    using jHcLib.Enums;
 
     /// <summary>
     /// This is the view model for a athlete.

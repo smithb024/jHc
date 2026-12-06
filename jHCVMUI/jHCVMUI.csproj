@@ -34,6 +34,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="jHcLib">
+      <HintPath>..\jHcLib.dll</HintPath>
+    </Reference>
     <Reference Include="NynaeveLib">
       <HintPath>..\NynaeveLib.dll</HintPath>
     </Reference>

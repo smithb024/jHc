@@ -3,12 +3,12 @@
     using System.Collections.Generic;
     using System.Linq;
     using System.Windows.Input;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.AthletesModel;
     using HandicapModel.Interfaces;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.Commands.Label;
     using jHCVMUI.ViewModels.ViewModels;
 
