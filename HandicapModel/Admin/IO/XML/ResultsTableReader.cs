@@ -1,8 +1,5 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Xml.Linq;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
@@ -12,8 +9,14 @@
     using HandicapModel.Interfaces.SeasonModel.EventModel;
     using HandicapModel.SeasonModel.EventModel;
     using jHcLib.Interfaces;
+    using jHcLib.XML;
+    using jHcLib.XML.AthleteData;
+    using jHcLib.XML.EventsData;
     using jHcLib.XML.ResultsTable;
     using NynaeveLib.XML;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Xml.Linq;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>
@@ -98,9 +101,12 @@
                     this.GetPath(
                         seasonName,
                         eventName);
-                XmlFileIo.WriteXml<ResultsTableRoot>(
-                        rootElement,
-                        fileName);
+
+                Serialise.Run<ResultsTableRoot>(
+                    fileName,
+                    rootElement,
+                    this.logger,
+                    "Athlete Details");
             }
 
             catch (XmlException ex)
@@ -125,23 +131,19 @@
             DateType date)
         {
             IEventResults resultsTable = new EventResults();
-            ResultsTableRoot deserialisedResultTable;
             string resultsPath =
                 this.GetPath(
                     seasonName,
                     eventName);
 
-            try
-            {
-                deserialisedResultTable =
-                    XmlFileIo.ReadXml<ResultsTableRoot>(
-                        resultsPath);
-            }
-            catch (XmlException ex)
-            {
-                this.logger.WriteLog(
-                    $"Error reading the results table; {ex.XmlMessage}");
+            ResultsTableRoot deserialisedResultTable =
+               Deserialise.Run<ResultsTableRoot>(
+                   resultsPath,
+                   this.logger,
+                   "Results Table");
 
+            if (deserialisedResultTable == default)
+            {
                 return resultsTable;
             }
 

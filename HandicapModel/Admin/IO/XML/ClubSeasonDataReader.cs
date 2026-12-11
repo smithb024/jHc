@@ -2,12 +2,16 @@
 {
     using CommonHandicapLib.Messages;
     using CommonLib.Types;
+    using HandicapModel.ClubsModel;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using HandicapModel.Interfaces.Common;
     using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.SeasonModel;
     using jHcLib.Interfaces;
+    using jHcLib.XML;
+    using jHcLib.XML.AthleteData;
+    using jHcLib.XML.ClubData;
     using jHcLib.XML.ClubSeasonData;
     using NynaeveLib.XML;
     using System;
@@ -114,9 +118,11 @@
                     root.Add(translatedClub);
                 }
 
-                XmlFileIo.WriteXml<CbSeaRoot>(
-                root,
-                fileName);
+                Serialise.Run<CbSeaRoot>(
+                    fileName,
+                    root,
+                    this.logger,
+                    "Club Season Details");
             }
 
             catch (Exception ex)
@@ -159,13 +165,20 @@
                     new List<IClubSeasonDetails>());
             }
 
+            CbSeaRoot deserialisationClubDetails =
+                Deserialise.Run<CbSeaRoot>(
+                    fileName,
+                    this.logger,
+                    "Club Seasons Data");
+
+            if (deserialisationClubDetails == default)
+            {
+                return new List<IClubSeasonDetails>();
+            }
+
             // Load and translate.
             try
             {
-                CbSeaRoot deserialisationClubDetails =
-                    XmlFileIo.ReadXml<CbSeaRoot>(
-                        fileName);
-
                 foreach (Club club in deserialisationClubDetails)
                 {
                     IClubSeasonDetails translatedClub =

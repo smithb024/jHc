@@ -9,6 +9,8 @@
     using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.SeasonModel;
     using jHcLib.Interfaces;
+    using jHcLib.XML;
+    using jHcLib.XML.AthleteData;
     using jHcLib.XML.AthleteDataSeason;
     using NynaeveLib.XML;
     using System;
@@ -108,9 +110,11 @@
                     saveCollection.Add(entrant);
                 }
 
-                XmlFileIo.WriteXml<AtlSeaRoot>(
+                Serialise.Run<AtlSeaRoot>(
+                    fileName,
                     saveCollection,
-                    fileName);
+                    this.logger,
+                    "Athlete Season Details");
             }
 
             catch (Exception ex)
@@ -137,16 +141,14 @@
         {
             AtlSeaRoot deserialisationAthleteSeasonDetails;
 
-            try
+            deserialisationAthleteSeasonDetails =
+                Deserialise.Run<AtlSeaRoot>(
+                    fileName,
+                    this.logger,
+                    "Athlete Season Details");
+
+            if (deserialisationAthleteSeasonDetails == default)
             {
-                deserialisationAthleteSeasonDetails =
-                    XmlFileIo.ReadXml<AtlSeaRoot>(
-                        fileName);
-            }
-            catch (XmlException ex)
-            {
-                this.logger.WriteLog(
-                    $"Error reading the Athletes Data file: {ex.XmlMessage}");
                 return new List<IAthleteSeasonDetails>();
             }
 

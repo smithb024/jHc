@@ -11,6 +11,7 @@
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using jHcLib.Interfaces;
+    using jHcLib.XML;
     using jHcLib.XML.AthleteData;
     using NynaeveLib.XML;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
@@ -129,9 +130,12 @@
                     {
                         saveList
                     };
-                XmlFileIo.WriteXml(
-                     athleteDetailsRoot,
-                     fileName);
+
+                Serialise.Run<AthleteDetailsRoot>(
+                    fileName,
+                    athleteDetailsRoot,
+                    this.logger,
+                    "Athlete Details");
 
                 this.logger.WriteLog(
                     $"Writen the Athletes Data file: {fileName}");
@@ -168,16 +172,14 @@
                 this.SaveAthleteData(fileName, new Athletes(this.seriesConfigManager));
             }
 
-            try
+            deserialisedAthleteDetails =
+                Deserialise.Run<AthleteDetailsRoot>(
+                    fileName,
+                    this.logger,
+                    "Athlete Details");
+
+            if (deserialisedAthleteDetails == default)
             {
-                deserialisedAthleteDetails =
-                    XmlFileIo.ReadXml<AthleteDetailsRoot>(
-                        fileName);
-            }
-            catch (XmlException ex)
-            {
-                this.logger.WriteLog(
-                    $"Error reading the Athletes Data file: {ex.XmlMessage}");
                 return new Athletes(this.seriesConfigManager);
             }
 
