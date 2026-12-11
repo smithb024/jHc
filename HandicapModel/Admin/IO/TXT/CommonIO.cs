@@ -3,8 +3,8 @@
     using System;
     using System.Collections.Generic;
     using System.IO;
-    using CommonHandicapLib.Interfaces;
     using HandicapModel.Interfaces.Admin.IO.TXT;
+    using jHcLib.Interfaces;
 
     /// <summary>
     /// Generic IO functions.

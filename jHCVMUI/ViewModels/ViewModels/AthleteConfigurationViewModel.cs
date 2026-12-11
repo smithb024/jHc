@@ -9,13 +9,13 @@
     using CommonHandicapLib;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
-    using CommonLib.Enumerations;
     using CommonLib.Helpers;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.AthletesModel;
     using HandicapModel.Interfaces;
     using Helpers;
+    using jHcLib.Enums;
     using jHCVMUI.ViewModels.Commands.Configuration;
     using jHCVMUI.ViewModels.ViewModels.Types;
     using NynaeveLib.Commands;

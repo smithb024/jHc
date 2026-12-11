@@ -3,10 +3,10 @@
     using System.Collections.Generic;
     using System.Linq;
     using CommonHandicapLib.Types;
-    using CommonLib.Enumerations;
     using CommonLib.Types;
     using HandicapModel.Admin.Manage;
     using HandicapModel.Common;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Created to hold the athlete details in memory.

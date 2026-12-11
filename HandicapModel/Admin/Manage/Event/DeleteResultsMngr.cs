@@ -1,14 +1,13 @@
 ﻿namespace HandicapModel.Admin.Manage.Event
 {
-    using CommonHandicapLib;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Types;
-    using CommonLib.Enumerations;
     using CommonLib.Types;
     using HandicapModel.AthletesModel;
     using HandicapModel.Interfaces;
     using HandicapModel.SeasonModel;
     using HandicapModel.SeasonModel.EventModel;
+    using jHcLib.Enums;
+    using jHcLib.Interfaces;
 
     /// <summary>
     /// Manager class for deleting results

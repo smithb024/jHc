@@ -1,10 +1,10 @@
 ﻿namespace HandicapModel.Admin.IO
 {
     using System.IO;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using HandicapModel.Admin.IO.TXT;
     using HandicapModel.Interfaces.Admin.IO;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>

@@ -6,7 +6,6 @@
     using System.Linq;
     using System.Windows.Forms;
     using System.Windows.Input;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using HandicapModel.Admin.IO.RawResults;
@@ -14,6 +13,7 @@
     using HandicapModel.Interfaces.Admin.IO.TXT;
     using HandicapModel.Interfaces.SeasonModel.EventModel;
     using HandicapModel.SeasonModel.EventModel;
+    using jHcLib.Interfaces;
     using jHCVMUI.ViewModels.ViewModels.Types.Athletes;
     using NynaeveLib.Commands;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;

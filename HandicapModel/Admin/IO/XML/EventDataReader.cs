@@ -1,12 +1,17 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Types;
-    using CommonHandicapLib.XML.EventsData;
     using CommonLib.Types;
     using HandicapModel.Interfaces.Admin.IO.XML;
+    using HandicapModel.Interfaces.SeasonModel;
+    using jHcLib.Interfaces;
+    using jHcLib.XML;
+    using jHcLib.XML.AthleteData;
+    using jHcLib.XML.ClubSeasonData;
+    using jHcLib.XML.EventsData;
     using NynaeveLib.XML;
     using System;
+    using System.Collections.Generic;
 
     /// <summary>
     /// The event data reader
@@ -47,9 +52,11 @@
             {
                 saveEvent.Date = eventData.EventDate.ToString();
 
-                XmlFileIo.WriteXml<EventDetailsRoot>(
+                Serialise.Run<EventDetailsRoot>(
+                    fileName,
                     saveEvent,
-                    fileName);
+                    this.logger,
+                    "Athlete Details");
             }
             catch (Exception ex)
             {
@@ -73,11 +80,19 @@
         {
             EventMiscData eventData = new EventMiscData();
 
+            EventDetailsRoot eventDetailsRoot =
+                Deserialise.Run<EventDetailsRoot>(
+                    fileName,
+                    this.logger,
+                    "Event Data");
+
+            if (eventDetailsRoot == default)
+            {
+                return new EventMiscData();
+            }
+
             try
             {
-                EventDetailsRoot eventDetailsRoot =
-                    XmlFileIo.ReadXml<EventDetailsRoot>(
-                        fileName);
                 eventData.EventDate =
                     new DateType(
                         eventDetailsRoot.Date);

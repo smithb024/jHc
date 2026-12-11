@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>jHCVMUI</RootNamespace>
     <AssemblyName>jHCVMUI</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
@@ -34,6 +34,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="jHcLib">
+      <HintPath>..\jHcLib.dll</HintPath>
+    </Reference>
     <Reference Include="NynaeveLib">
       <HintPath>..\NynaeveLib.dll</HintPath>
     </Reference>

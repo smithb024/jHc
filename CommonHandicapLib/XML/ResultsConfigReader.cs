@@ -2,9 +2,9 @@
 {
     using System;
     using System.Xml.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Interfaces.XML;
     using CommonHandicapLib.Types;
+    using jHcLib.Interfaces;
 
     /// <summary>
     /// Reads and writes the results configuration data to a file.

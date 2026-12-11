@@ -1,10 +1,14 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
-    using CommonHandicapLib.XML.ClubData;
     using HandicapModel.ClubsModel;
     using HandicapModel.Interfaces.Admin.IO.XML;
+    using HandicapModel.Interfaces.SeasonModel;
+    using jHcLib.Interfaces;
+    using jHcLib.XML;
+    using jHcLib.XML.AthleteData;
+    using jHcLib.XML.AthleteDataSeason;
+    using jHcLib.XML.ClubData;
     using NynaeveLib.XML;
     using System;
     using System.Collections.Generic;
@@ -56,9 +60,11 @@
 
                 saveCollection.Clubs = clubs;
 
-                XmlFileIo.WriteXml<ClubDetailsRoot>(
+                Serialise.Run<ClubDetailsRoot>(
+                    fileName,
                     saveCollection,
-                    fileName);
+                    this.logger,
+                    "Club Details");
             }
             catch (Exception ex)
             {
@@ -98,20 +104,20 @@
                     new Clubs());
             }
 
-            try
-            {
-                ClubDetailsRoot deserialisationClubDetails =
-                    XmlFileIo.ReadXml<ClubDetailsRoot>(
-                        fileName);
+            ClubDetailsRoot deserialisationClubDetails =
+                Deserialise.Run<ClubDetailsRoot>(
+                    fileName,
+                    this.logger,
+                    "Club Data");
 
-                foreach (string club in deserialisationClubDetails.Clubs)
-                {
-                    clubList.AddNewClub(club);
-                }
-            }
-            catch (Exception ex)
+            if (deserialisationClubDetails == default)
             {
-                this.logger.WriteLog("Error reading club data " + ex.ToString());
+                return new Clubs();
+            }
+
+            foreach (string club in deserialisationClubDetails.Clubs)
+            {
+                clubList.AddNewClub(club);
             }
 
             return clubList;

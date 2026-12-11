@@ -1,11 +1,11 @@
 ﻿namespace HandicapModel.SeasonModel.EventModel
 {
-    using CommonLib.Enumerations;
     using CommonLib.Types;
     using CommonHandicapLib.Types;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Common;
     using HandicapModel.Interfaces.SeasonModel.EventModel;
+    using jHcLib.Enums;
 
     /// <summary>
     /// Single completed result, describes the results foe a single athlete.

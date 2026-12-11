@@ -2,10 +2,8 @@
 {
     using System.Collections.Generic;
     using System.Linq;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
-    using CommonLib.Enumerations;
     using CommonLib.Types;
     using HandicapModel.Admin.Types;
     using HandicapModel.Common;
@@ -15,6 +13,8 @@
     using HandicapModel.Interfaces.SeasonModel.EventModel;
     using HandicapModel.SeasonModel;
     using HandicapModel.SeasonModel.EventModel;
+    using jHcLib.Enums;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>

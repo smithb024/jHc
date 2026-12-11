@@ -1,12 +1,15 @@
 ﻿namespace HandicapModel.Admin.IO.XML
 {
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
-    using CommonHandicapLib.XML.SummaryData;
     using CommonLib.Types;
     using HandicapModel.Common;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using HandicapModel.Interfaces.Common;
+    using jHcLib.Interfaces;
+    using jHcLib.XML;
+    using jHcLib.XML.AthleteData;
+    using jHcLib.XML.ResultsTable;
+    using jHcLib.XML.SummaryData;
     using NynaeveLib.XML;
     using System;
     using System.IO;
@@ -91,10 +94,11 @@
                 fastestRunners.Boys = fastestBoys;
                 saveData.FastestRunners = fastestRunners;
 
-                XmlFileIo.WriteXml<SummaryDataRoot>(
+                Serialise.Run<SummaryDataRoot>(
+                    fileName,
                     saveData,
-                    fileName);
-
+                    this.logger,
+                    "Athlete Details");
             }
             catch (Exception ex)
             {
@@ -116,7 +120,6 @@
         public ISummary ReadCompleteSummaryData(string fileName)
         {
             ISummary summaryData;
-            SummaryDataRoot deserialisedSummary;
 
             if (!File.Exists(fileName))
             {
@@ -130,12 +133,19 @@
                     new Summary());
             }
 
+            SummaryDataRoot deserialisedSummary =
+               Deserialise.Run<SummaryDataRoot>(
+                   fileName,
+                   this.logger,
+                   "Results Table");
+
+            if (deserialisedSummary == default)
+            {
+                return new Summary();
+            }
+
             try
             {
-                deserialisedSummary =
-                    XmlFileIo.ReadXml<SummaryDataRoot>(
-                        fileName);
-
                 summaryData =
                     new Summary(
                         deserialisedSummary.MaleRunners,

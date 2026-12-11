@@ -2,10 +2,10 @@
 {
     using System;
     using System.IO;
-    using CommonHandicapLib.Interfaces;
     using CommonHandicapLib.Messages;
     using HandicapModel.Interfaces;
     using HandicapModel.SeasonModel.EventModel;
+    using jHcLib.Interfaces;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     public static class ResultsWriter
