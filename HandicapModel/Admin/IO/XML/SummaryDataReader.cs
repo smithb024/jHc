@@ -7,10 +7,7 @@
     using HandicapModel.Interfaces.Common;
     using jHcLib.Interfaces;
     using jHcLib.XML;
-    using jHcLib.XML.AthleteData;
-    using jHcLib.XML.ResultsTable;
     using jHcLib.XML.SummaryData;
-    using NynaeveLib.XML;
     using System;
     using System.IO;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
