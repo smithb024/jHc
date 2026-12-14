@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29613.14
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37628.2 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "jHandicap", "jHandicap\jHandicap.csproj", "{A3E83500-B628-4CB6-B841-AE210769292A}"
 EndProject
@@ -19,6 +19,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestLib", "TestLib\TestLib.csproj", "{ED8E32AC-11A9-4003-92D1-C70E71479B2A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -68,6 +70,14 @@ Global
 		{F6145446-0A8F-4146-B5F1-5430AA0CA5FD}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F6145446-0A8F-4146-B5F1-5430AA0CA5FD}.Release|x86.ActiveCfg = Release|Any CPU
 		{F6145446-0A8F-4146-B5F1-5430AA0CA5FD}.Release|x86.Build.0 = Release|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Debug|x86.Build.0 = Debug|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Release|x86.ActiveCfg = Release|Any CPU
+		{ED8E32AC-11A9-4003-92D1-C70E71479B2A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
