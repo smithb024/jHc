@@ -137,6 +137,10 @@
     <Analyzer Include="..\packages\MSTest.Analyzers.4.5.3\analyzers\dotnet\cs\MSTest.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\CommonLib\CommonLib.csproj">
+      <Project>{4f8df153-679e-423d-b823-eb9204b36944}</Project>
+      <Name>CommonLib</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HandicapModel\HandicapModel.csproj">
       <Project>{f338a2a2-30e2-48ed-a717-4a394b912ce0}</Project>
       <Name>HandicapModel</Name>
