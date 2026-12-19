@@ -1,7 +1,6 @@
 ﻿namespace CommonHandicapLib.Types
 {
     using System;
-    using System.Runtime.CompilerServices;
     using CommonLib.Types;
 
     /// <summary>

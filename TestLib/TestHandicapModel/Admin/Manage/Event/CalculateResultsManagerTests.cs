@@ -1,6 +1,6 @@
 ﻿namespace TestLib.TestHandicapModel.Admin.Manage.Event
 {
-    using System.Collections.Generic;
+    using CommonHandicapLib.Types;
     using CommonLib.Types;
     using FluentAssertions;
     using HandicapModel.Admin.Manage;
@@ -9,10 +9,16 @@
     using HandicapModel.ClubsModel;
     using HandicapModel.Common;
     using HandicapModel.Interfaces;
+    using HandicapModel.Interfaces.Admin.IO;
+    using HandicapModel.Interfaces.Admin.IO.TXT;
+    using HandicapModel.Interfaces.Admin.IO.XML;
+    using HandicapModel.Interfaces.SeasonModel.EventModel;
+    using HandicapModel.SeasonModel.EventModel;
     using jHcLib.Enums;
     using jHcLib.Interfaces;
     using Microsoft.VisualStudio.TestTools.UnitTesting;
     using NSubstitute;
+    using System.Collections.Generic;
 
     /// <summary>
     /// Test class for the <see cref="CalculateResultsManager"/>.
@@ -51,6 +57,26 @@
         private IJHcLogger mockLogger;
 
         /// <summary>
+        /// A mock of the <see cref="IEventData"/> interface.
+        /// </summary>
+        private IEventData mockEventData;
+
+        /// <summary>
+        /// A mock of the <see cref="ISummaryData"/> interface.
+        /// </summary>
+        private ISummaryData mockSummaryData;
+
+        /// <summary>
+        /// I mock of the <see cref="IResultsTableReader"/> interface.
+        /// </summary>
+        private IResultsTableReader mockResultsTableReader;
+
+        /// <summary>
+        /// A mock of the <see cref="IRawEventIo"/> interface.
+        /// </summary>
+        private IRawEventIo mockRawEventIo;
+
+        /// <summary>
         /// Method which runs once prior to any tests being run.
         /// </summary>
         /// <param name="testContext">The test context</param>
@@ -76,24 +102,83 @@
             ISeriesConfigMngr mockSeriesConfigMngr = Substitute.For<ISeriesConfigMngr>();
             INormalisationConfigMngr mockNormalisationConfigMngr = Substitute.For<INormalisationConfigMngr>();
 
+            this.mockResultsConfigurationManager = Substitute.For<IResultsConfigMngr>();
+            this.mockSeriesConfigurationManager = Substitute.For<ISeriesConfigMngr>();
+            this.mockResultsTableGenerator = Substitute.For<IResultsTableGenerator>();
+            this.mockLogger = Substitute.For<IJHcLogger>();
+
+            this.mockEventData = Substitute.For<IEventData>();
+            this.mockSummaryData = Substitute.For<ISummaryData>();
+            this.mockResultsTableReader = Substitute.For<IResultsTableReader>();
+            this.mockRawEventIo = Substitute.For<IRawEventIo>();
+
+            DateType dt = new DateType();
+            RaceTimeType EightMins = new RaceTimeType(8, 0);
+            RaceTimeType NineMins = new RaceTimeType(9, 0);
+            RaceTimeType TenMins = new RaceTimeType(10, 0);
+            RaceTimeType FourteenMins = new RaceTimeType(14, 0);
+
+            List<Appearances> appearancesFirstTime = new List<Appearances>();
+            List<Appearances> appearances1MinHc = new List<Appearances>() { new Appearances(FourteenMins, dt) };
+            List<Appearances> appearances5MinHc = new List<Appearances>() { new Appearances(TenMins, dt) };
+            List<Appearances> appearances6MinHc = new List<Appearances>() { new Appearances(NineMins, dt) };
+            List<Appearances> appearances7MinHc = new List<Appearances>() { new Appearances(EightMins, dt) };
+
             this.mockModel = Substitute.For<IModel>();
 
-            AthleteDetails athlete1 = new AthleteDetails(1, "Name1", "Surname1", "Club1", new TimeType(5, 0), SexType.Male, true, true, new List<Appearances>(), "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete01 = new AthleteDetails(1, "Name01", "Surname01", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete02 = new AthleteDetails(1, "Name02", "Surname02", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete03 = new AthleteDetails(1, "Name03", "Surname03", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete04 = new AthleteDetails(1, "Name04", "Surname04", "Club1", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete05 = new AthleteDetails(1, "Name05", "Surname05", "Club1", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete06 = new AthleteDetails(1, "Name06", "Surname06", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete07 = new AthleteDetails(1, "Name07", "Surname07", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete08 = new AthleteDetails(1, "Name08", "Surname08", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete09 = new AthleteDetails(1, "Name09", "Surname09", "Club2", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete10 = new AthleteDetails(1, "Name10", "Surname10", "Club2", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete11 = new AthleteDetails(1, "Name11", "Surname11", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete12 = new AthleteDetails(1, "Name12", "Surname12", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete13 = new AthleteDetails(1, "Name13", "Surname13", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete14 = new AthleteDetails(1, "Name14", "Surname14", "Club3", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete15 = new AthleteDetails(1, "Name15", "Surname15", "Club3", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete16 = new AthleteDetails(1, "Name16", "Surname16", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete17 = new AthleteDetails(1, "Name17", "Surname17", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete18 = new AthleteDetails(1, "Name18", "Surname18", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete19 = new AthleteDetails(1, "Name19", "Surname19", string.Empty, new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "0", "0", "0", mockNormalisationConfigMngr);
+            AthleteDetails athlete20 = new AthleteDetails(1, "Name10", "Surname20", string.Empty, new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "0", "0", "0", mockNormalisationConfigMngr);
             Athletes athletes = new Athletes(mockSeriesConfigMngr);
-            athletes.SetNewAthlete(athlete1);
+            athletes.SetNewAthlete(athlete01);
+            athletes.SetNewAthlete(athlete02);
+            athletes.SetNewAthlete(athlete03);
+            athletes.SetNewAthlete(athlete04);
+            athletes.SetNewAthlete(athlete05);
+            athletes.SetNewAthlete(athlete06);
+            athletes.SetNewAthlete(athlete07);
+            athletes.SetNewAthlete(athlete08);
+            athletes.SetNewAthlete(athlete09);
+            athletes.SetNewAthlete(athlete10);
+            athletes.SetNewAthlete(athlete11);
+            athletes.SetNewAthlete(athlete12);
+            athletes.SetNewAthlete(athlete13);
+            athletes.SetNewAthlete(athlete14);
+            athletes.SetNewAthlete(athlete15);
+            athletes.SetNewAthlete(athlete16);
+            athletes.SetNewAthlete(athlete17);
+            athletes.SetNewAthlete(athlete18);
+            athletes.SetNewAthlete(athlete19);
+            athletes.SetNewAthlete(athlete20);
 
             Clubs clubs = new Clubs();
             clubs.AddNewClub("Club1");
             clubs.AddNewClub("Club2");
             clubs.AddNewClub("Club3");
 
+            IHandicapEvent currentEvent = new EventHC(this.mockEventData, this.mockSummaryData, this.mockResultsTableReader, this.mockRawEventIo, this.mockLogger);
+
             this.mockModel.Athletes.Returns(athletes);
             this.mockModel.Clubs.Returns(clubs);
+            this.mockModel.CurrentEvent.Returns(currentEvent);
 
-            this.mockResultsConfigurationManager = Substitute.For<IResultsConfigMngr>();
-            this.mockSeriesConfigurationManager = Substitute.For<ISeriesConfigMngr>();
-            this.mockResultsTableGenerator = Substitute.For<IResultsTableGenerator>();
-            this.mockLogger = Substitute.For<IJHcLogger>();
         }
 
         /// <summary>
