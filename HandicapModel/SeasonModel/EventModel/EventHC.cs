@@ -178,6 +178,7 @@
             catch (Exception ex)
             {
                 this.logger.WriteLog($"Failed to load new event ({this.Name}): {ex}");
+                return;
             }
 
             if (success)
