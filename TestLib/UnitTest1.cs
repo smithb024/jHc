@@ -1,7 +1,7 @@
 ﻿namespace TestLib
 {
-    using FluentAssertions;
     using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using Shouldly;
 
     [TestClass]
     public class UnitTest1
@@ -30,8 +30,8 @@
         public void PlaceholderTest()
         {
             int i = 3;
-            i.Should().Be(3);
-            this.j.Should().Be(9);
+            i.ShouldBe(3);
+            this.j.ShouldBe(9);
         }
     }
 }

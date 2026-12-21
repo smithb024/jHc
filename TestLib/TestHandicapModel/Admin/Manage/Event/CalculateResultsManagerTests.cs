@@ -4,7 +4,6 @@
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
-    using FluentAssertions;
     using HandicapModel.Admin.Manage;
     using HandicapModel.Admin.Manage.Event;
     using HandicapModel.AthletesModel;
@@ -20,6 +19,7 @@
     using jHcLib.Interfaces;
     using Microsoft.VisualStudio.TestTools.UnitTesting;
     using NSubstitute;
+    using Shouldly;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>
@@ -223,7 +223,7 @@
         {
             this.CreateSut();
 
-            this.sut.Should().NotBeNull();
+            this.sut.ShouldNotBeNull();
         }
 
         /// <summary>
