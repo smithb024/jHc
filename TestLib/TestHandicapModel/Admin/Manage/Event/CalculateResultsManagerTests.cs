@@ -201,9 +201,12 @@
             IHandicapEvent currentEvent = new EventHC(this.mockEventData, this.mockSummaryData, this.mockResultsTableReader, this.mockRawEventIo, this.mockLogger);
             CommonMessenger.Default.Send(loadEventMessage);
 
+            List<string> seasons = new List<string>() { "2001", "2002" };
+
             this.mockModel.Athletes.Returns(athletes);
             this.mockModel.Clubs.Returns(clubs);
             this.mockModel.CurrentEvent.Returns(currentEvent);
+            this.mockModel.Seasons.Returns(seasons);
 
         }
 
