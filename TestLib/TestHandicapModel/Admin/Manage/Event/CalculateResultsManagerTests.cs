@@ -14,6 +14,7 @@
     using HandicapModel.Interfaces.Admin.IO.TXT;
     using HandicapModel.Interfaces.Admin.IO.XML;
     using HandicapModel.Interfaces.SeasonModel.EventModel;
+    using HandicapModel.Interfaces.SeasonModel;
     using HandicapModel.SeasonModel.EventModel;
     using jHcLib.Enums;
     using jHcLib.Interfaces;
@@ -92,6 +93,11 @@
         /// A mock of the <see cref="IRawEventIo"/> interface.
         /// </summary>
         private IRawEventIo mockRawEventIo;
+
+        /// <summary>
+        /// A mock of the <see cref="ISeason"/> interface
+        /// </summary>
+        private ISeason mockCurrentSeason;
 
         /// <summary>
         /// Method which runs once prior to any tests being run.
@@ -203,10 +209,28 @@
 
             List<string> seasons = new List<string>() { "2001", "2002" };
 
+            List<IAthleteSeasonDetails> athleteSeasonDetails = new List<IAthleteSeasonDetails>();
+
+            List<IClubSeasonDetails> clubSeasonDetails =
+                new List<IClubSeasonDetails>()
+                {
+                    Substitute.For<IClubSeasonDetails>(),
+                    Substitute.For<IClubSeasonDetails>(),
+                    Substitute.For<IClubSeasonDetails>()
+                };
+            clubSeasonDetails[0].Name.Returns("Club1");
+            clubSeasonDetails[1].Name.Returns("Club2");
+            clubSeasonDetails[2].Name.Returns("Club3");
+
+            this.mockCurrentSeason = Substitute.For<ISeason>();
+            this.mockCurrentSeason.Athletes.Returns(athleteSeasonDetails);
+            this.mockCurrentSeason.Clubs.Returns(clubSeasonDetails);
+
             this.mockModel.Athletes.Returns(athletes);
             this.mockModel.Clubs.Returns(clubs);
             this.mockModel.CurrentEvent.Returns(currentEvent);
             this.mockModel.Seasons.Returns(seasons);
+            this.mockModel.CurrentSeason.Returns(this.mockCurrentSeason);
 
         }
 

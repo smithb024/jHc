@@ -1,6 +1,5 @@
 ﻿namespace HandicapModel.SeasonModel
 {
-    using System.Collections.Generic;
     using HandicapModel.Interfaces.Common;
     using Interfaces.SeasonModel;
     using CommonLib.Types;
