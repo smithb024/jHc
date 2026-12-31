@@ -1,6 +1,5 @@
 ﻿namespace TestLib.TestHandicapModel.Admin.Manage.Event
 {
-    using System.Collections.Generic;
     using CommonHandicapLib.Messages;
     using CommonHandicapLib.Types;
     using CommonLib.Types;
@@ -13,14 +12,17 @@
     using HandicapModel.Interfaces.Admin.IO;
     using HandicapModel.Interfaces.Admin.IO.TXT;
     using HandicapModel.Interfaces.Admin.IO.XML;
-    using HandicapModel.Interfaces.SeasonModel.EventModel;
     using HandicapModel.Interfaces.SeasonModel;
+    using HandicapModel.Interfaces.SeasonModel.EventModel;
+    using HandicapModel.SeasonModel;
     using HandicapModel.SeasonModel.EventModel;
     using jHcLib.Enums;
     using jHcLib.Interfaces;
     using Microsoft.VisualStudio.TestTools.UnitTesting;
     using NSubstitute;
     using Shouldly;
+    using System.Collections.Generic;
+    using static Azure.Core.HttpHeader;
     using CommonMessenger = NynaeveLib.Messenger.Messenger;
 
     /// <summary>
@@ -152,25 +154,25 @@
             List<Appearances> appearances7MinHc = new List<Appearances>() { new Appearances(EightMins, dt) };
 
             AthleteDetails athlete01 = new AthleteDetails(1, "Name01", "Surname01", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete02 = new AthleteDetails(1, "Name02", "Surname02", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete03 = new AthleteDetails(1, "Name03", "Surname03", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete04 = new AthleteDetails(1, "Name04", "Surname04", "Club1", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete05 = new AthleteDetails(1, "Name05", "Surname05", "Club1", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete06 = new AthleteDetails(1, "Name06", "Surname06", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete07 = new AthleteDetails(1, "Name07", "Surname07", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete08 = new AthleteDetails(1, "Name08", "Surname08", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete09 = new AthleteDetails(1, "Name09", "Surname09", "Club2", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete10 = new AthleteDetails(1, "Name10", "Surname10", "Club2", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete11 = new AthleteDetails(1, "Name11", "Surname11", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete12 = new AthleteDetails(1, "Name12", "Surname12", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete13 = new AthleteDetails(1, "Name13", "Surname13", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete14 = new AthleteDetails(1, "Name14", "Surname14", "Club3", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete15 = new AthleteDetails(1, "Name15", "Surname15", "Club3", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete16 = new AthleteDetails(1, "Name16", "Surname16", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete17 = new AthleteDetails(1, "Name17", "Surname17", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete18 = new AthleteDetails(1, "Name18", "Surname18", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete19 = new AthleteDetails(1, "Name19", "Surname19", string.Empty, new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
-            AthleteDetails athlete20 = new AthleteDetails(1, "Name10", "Surname20", string.Empty, new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete02 = new AthleteDetails(2, "Name02", "Surname02", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete03 = new AthleteDetails(3, "Name03", "Surname03", "Club1", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete04 = new AthleteDetails(4, "Name04", "Surname04", "Club1", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete05 = new AthleteDetails(5, "Name05", "Surname05", "Club1", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete06 = new AthleteDetails(6, "Name06", "Surname06", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete07 = new AthleteDetails(7, "Name07", "Surname07", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete08 = new AthleteDetails(8, "Name08", "Surname08", "Club2", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete09 = new AthleteDetails(9, "Name09", "Surname09", "Club2", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete10 = new AthleteDetails(10, "Name10", "Surname10", "Club2", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete11 = new AthleteDetails(11, "Name11", "Surname11", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete12 = new AthleteDetails(12, "Name12", "Surname12", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete13 = new AthleteDetails(13, "Name13", "Surname13", "Club3", new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete14 = new AthleteDetails(14, "Name14", "Surname14", "Club3", new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete15 = new AthleteDetails(15, "Name15", "Surname15", "Club3", new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete16 = new AthleteDetails(16, "Name16", "Surname16", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearancesFirstTime, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete17 = new AthleteDetails(17, "Name17", "Surname17", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearances1MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete18 = new AthleteDetails(18, "Name18", "Surname18", string.Empty, new TimeType(5, 0), SexType.Male, true, true, appearances5MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete19 = new AthleteDetails(19, "Name19", "Surname19", string.Empty, new TimeType(5, 0), SexType.Female, true, true, appearances6MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
+            AthleteDetails athlete20 = new AthleteDetails(20, "Name10", "Surname20", string.Empty, new TimeType(5, 0), SexType.Female, true, true, appearances7MinHc, "2000", "10", "20", mockNormalisationConfigMngr);
             Athletes athletes = new Athletes(mockSeriesConfigMngr);
             athletes.SetNewAthlete(athlete01);
             athletes.SetNewAthlete(athlete02);
@@ -208,8 +210,53 @@
             CommonMessenger.Default.Send(loadEventMessage);
 
             List<string> seasons = new List<string>() { "2001", "2002" };
+            Appearances appearance = new Appearances(new RaceTimeType("10:00"), new DateType("1-1-2000"));
+            Appearances appearanceDnf = new Appearances(new RaceTimeType("DNF"), new DateType("1-1-2000"));
+            Appearances appearanceUnknown = new Appearances(new RaceTimeType("UNK"), new DateType("1-1-2000"));
+            Appearances appearanceRelay = new Appearances(new RaceTimeType("Relay"), new DateType("1-1-2000"));
 
-            List<IAthleteSeasonDetails> athleteSeasonDetails = new List<IAthleteSeasonDetails>();
+            IAthleteSeasonDetails seasonAthlete02 = new AthleteSeasonDetails(2, "Name02 Surname02");
+            IAthleteSeasonDetails seasonAthlete03 = new AthleteSeasonDetails(3, "Name03 Surname03");
+            IAthleteSeasonDetails seasonAthlete04 = new AthleteSeasonDetails(4, "Name04 Surname04");
+            IAthleteSeasonDetails seasonAthlete07 = new AthleteSeasonDetails(7, "Name07 Surname07");
+            IAthleteSeasonDetails seasonAthlete08 = new AthleteSeasonDetails(8, "Name08 Surname08");
+            IAthleteSeasonDetails seasonAthlete09 = new AthleteSeasonDetails(9, "Name09 Surname09");
+            IAthleteSeasonDetails seasonAthlete12 = new AthleteSeasonDetails(12, "Name12 Surname12");
+            IAthleteSeasonDetails seasonAthlete13 = new AthleteSeasonDetails(13, "Name13 Surname13");
+            IAthleteSeasonDetails seasonAthlete14 = new AthleteSeasonDetails(14, "Name14 Surname14");
+            IAthleteSeasonDetails seasonAthlete17 = new AthleteSeasonDetails(17, "Name17 Surname17");
+            IAthleteSeasonDetails seasonAthlete18 = new AthleteSeasonDetails(18, "Name18 Surname18");
+            IAthleteSeasonDetails seasonAthlete19 = new AthleteSeasonDetails(19, "Name19 Surname19");
+
+            seasonAthlete02.Times.Add(appearance);
+            seasonAthlete03.Times.Add(appearanceDnf);
+            seasonAthlete04.Times.Add(appearance);
+            seasonAthlete07.Times.Add(appearance);
+            seasonAthlete08.Times.Add(appearanceUnknown);
+            seasonAthlete09.Times.Add(appearance);
+            seasonAthlete12.Times.Add(appearance);
+            seasonAthlete13.Times.Add(appearanceRelay);
+            seasonAthlete14.Times.Add(appearance);
+            seasonAthlete17.Times.Add(appearance);
+            seasonAthlete18.Times.Add(appearance);
+            seasonAthlete19.Times.Add(appearance);
+
+            List<IAthleteSeasonDetails> athleteSeasonDetails =
+                new List<IAthleteSeasonDetails>() 
+                {
+                    seasonAthlete02,
+                    seasonAthlete03,
+                    seasonAthlete04,
+                    seasonAthlete07,
+                    seasonAthlete08,
+                    seasonAthlete09,
+                    seasonAthlete12,
+                    seasonAthlete13,
+                    seasonAthlete14,
+                    seasonAthlete17,
+                    seasonAthlete18,
+                    seasonAthlete19
+                };
 
             List<IClubSeasonDetails> clubSeasonDetails =
                 new List<IClubSeasonDetails>()
